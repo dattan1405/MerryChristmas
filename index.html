@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f2ecdf" />
+    <meta name="description" content="Món quà Giáng Sinh đặc biệt dành tặng bạn 🎄" />
+    <title>Merry Christmas 🎄</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ============ Màn 1: Frost Reveal ============ -->
+      <div id="frost-root">
+        <div class="frost-under">
+          <div class="invite-card">
+            <svg class="invite-sprig invite-sprig-tl" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M6 74C20 58 34 42 56 20" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <path d="M24 54c-8-2-14-8-16-16 8 2 14 8 16 16ZM34 42c-7-3-11-10-12-17 7 3 11 10 12 17ZM43 32c-6-4-9-11-8-18 6 4 9 11 8 18ZM19 60c2-8 8-14 16-17-2 8-8 14-16 17ZM31 46c2-8 8-14 16-17-2 8-8 14-16 17ZM42 34c3-7 9-12 16-14-3 7-9 12-16 14ZM56 20c-1-6 2-12 7-16 1 6-2 12-7 16Z" fill="currentColor" opacity=".55" />
+            </svg>
+            <p class="eyebrow" id="frost-eyebrow">Thiệp mời Giáng Sinh</p>
+            <h1 class="frost-title">
+              <span id="frost-title">Một món quà nhỏ</span>
+              <em>dành cho <span id="frost-name">bạn</span></em>
+            </h1>
+            <div class="invite-rule" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+            <p class="frost-sub" id="frost-sub">
+              Có một điều ước đang ngủ sau lớp sương. Lau nhẹ để đánh thức nhé.
+            </p>
+          </div>
+          <div class="frost-snow-hills" aria-hidden="true"></div>
+        </div>
+        <canvas id="frost-canvas" aria-label="Lớp sương tuyết — lau để mở quà"></canvas>
+        <canvas id="frost-fx" aria-hidden="true"></canvas>
+        <div class="frost-ui">
+          <div class="frost-progress">
+            <span class="frost-progress-label" id="frost-progress-label">Lau lớp sương để mở quà</span>
+            <span class="meter" aria-hidden="true"><i id="frost-progress-bar"></i></span>
+          </div>
+          <button id="frost-skip" type="button" class="text-btn">Mở quà ngay <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <!-- ============ Main shell ============ -->
+      <div id="main-root" class="hidden-start">
+        <header class="topbar">
+          <button id="brand-home" type="button" class="brand" aria-label="Về quả cầu kỷ niệm">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5c.9 5 4.6 8.7 9.5 9.5-4.9.8-8.6 4.5-9.5 9.5-.9-5-4.6-8.7-9.5-9.5 4.9-.8 8.6-4.5 9.5-9.5Z" /></svg>
+            </span>
+            <span class="brand-text">
+              <strong>Merry Christmas</strong>
+              <small id="topbar-recipient">Gửi bạn</small>
+            </span>
+          </button>
+          <nav class="chapters" aria-label="Các chương">
+            <button id="nav-globe" type="button" class="chapter-tab is-active" data-view="globe">
+              <span>01</span>Quả cầu
+            </button>
+            <button id="nav-tree" type="button" class="chapter-tab" data-view="tree">
+              <span>02</span>Cây thông
+            </button>
+            <button id="nav-card" type="button" class="chapter-tab" data-view="card">
+              <span>03</span>Thiệp chúc
+            </button>
+          </nav>
+          <div class="topbar-tools">
+            <span class="progress-chip" title="Số khoảnh khắc bạn đã mở">
+              <i aria-hidden="true"></i><span id="visited-count">0</span>/<span id="photo-count">0</span> đã xem
+            </span>
+            <button id="sound-btn" type="button" class="icon-btn" aria-label="Bật âm thanh" aria-pressed="false" title="Bật/tắt âm thanh">
+              <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" />
+                <path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" />
+              </svg>
+              <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4Z" />
+                <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="stage-wrap">
+          <!-- ---------- Màn 2: Snowglobe ---------- -->
+          <section id="globe-view" class="view active" aria-label="Quả cầu kỷ niệm">
+            <div class="globe-layout">
+              <aside class="intro">
+                <p class="chapter-label"><span>Chương I</span><i></i>Quả cầu</p>
+                <h2 class="display" id="globe-title">Quả cầu kỷ niệm</h2>
+                <p class="lead" id="globe-lead">
+                  Nơi giữ những khoảnh khắc bé nhỏ. Chạm vào một tấm ảnh để bước vào chiều sâu.
+                </p>
+                <div class="intro-actions">
+                  <button id="shake-btn" type="button" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /><circle cx="12" cy="12" r="2.4" /></svg>
+                    Lắc quả cầu
+                  </button>
+                  <button id="random-btn" type="button" class="btn btn-quiet">Khoảnh khắc ngẫu nhiên</button>
+                </div>
+                <div class="field-row">
+                  <span class="field-label">Tuyết rơi</span>
+                  <div class="segmented" role="group" aria-label="Mật độ tuyết">
+                    <button type="button" data-snow="light">Nhẹ</button>
+                    <button type="button" data-snow="normal" class="is-active">Vừa</button>
+                    <button type="button" data-snow="storm">Bão tuyết</button>
+                  </div>
+                </div>
+                <button id="to-tree-btn" type="button" class="continue-btn">
+                  <span><small>Chương tiếp theo</small>Cây thông kỷ niệm</span>
+                  <span class="continue-arrow" aria-hidden="true">→</span>
+                </button>
+              </aside>
+              <div class="globe-side">
+                <div id="globe-stage"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- Màn 4: Tree Mosaic ---------- -->
+          <section id="tree-view" class="view" aria-label="Cây thông kỷ niệm">
+            <div class="tree-layout">
+              <div id="tree-stage"></div>
+              <header class="tree-head">
+                <div class="tree-heading">
+                  <p class="chapter-label"><span>Chương II</span><i></i>Cây thông</p>
+                  <h2 class="display" id="tree-title">Cây thông kỷ niệm</h2>
+                  <p class="lead" id="tree-lead">
+                    Mỗi ô ảnh là một khoảnh khắc, xếp lại thành một mùa Giáng Sinh.
+                  </p>
+                </div>
+                <div class="tree-actions">
+                  <button id="unseen-btn" type="button" class="btn btn-primary">Khám phá ảnh chưa xem</button>
+                  <button id="card-btn" type="button" class="btn btn-quiet">Đọc thiệp chúc</button>
+                </div>
+              </header>
+              <div class="tree-toolbar" role="group" aria-label="Điều khiển cây thông">
+                <button id="tree-zoom-out" type="button" class="tool-btn" aria-label="Thu nhỏ">−</button>
+                <button id="tree-reset-btn" type="button" class="tool-btn tool-btn-text" aria-label="Căn giữa cây thông">Căn giữa</button>
+                <button id="tree-zoom-in" type="button" class="tool-btn" aria-label="Phóng to">+</button>
+              </div>
+              <div class="tree-tip" id="tree-tip" aria-live="polite"></div>
+            </div>
+          </section>
+        </main>
+
+        <div id="toast" class="toast" role="status" aria-live="polite">
+          <span id="toast-msg"></span>
+          <button id="toast-action" type="button">Mở thiệp chúc</button>
+        </div>
+      </div>
+
+      <!-- Màn 3: Modal 2.5D -->
+      <div id="modal-root"></div>
+      <!-- Thiệp chúc -->
+      <div id="card-root"></div>
+      <audio id="bgm" loop preload="none"></audio>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

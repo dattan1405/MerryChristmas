@@ -1,0 +1,2238 @@
+{
+  "version": 2,
+  "title": "Merry Christmas!",
+  "recipientName": "Như An",
+  "greeting": "Chúc em yêu của anh một mùa Giáng Sinh thật ấm áp và ngập tràn niềm vui. Cảm ơn em đã đến và sưởi ấm những ngày đông của anh—chỉ cần có em bên cạnh, mùa nào với anh cũng là mùa hạnh phúc nhất.",
+  "story": {
+    "year": "2026",
+    "frostTitle": "Một món quà nhỏ",
+    "frostSub": "Có một điều ước đang ngủ sau lớp sương. Lau nhẹ để đánh thức nhé.",
+    "globeTitle": "Quả cầu kỷ niệm",
+    "globeLead": "Nơi giữ những khoảnh khắc bé nhỏ. Chạm vào một tấm ảnh để bước vào chiều sâu.",
+    "treeTitle": "Cây thông kỷ niệm",
+    "treeLead": "Mỗi ô ảnh là một khoảnh khắc, xếp lại thành một mùa Giáng Sinh.",
+    "cardClosing": "Cảm ơn em đã là một phần của những kỷ niệm này.",
+    "signature": "Merry Christmas & Happy New Year"
+  },
+  "audio": "",
+  "photos": [
+    {
+      "id": "photo_001",
+      "thumb": "assets/thumbs/photo_001.webp",
+      "full": "assets/full/photo_001.webp",
+      "depth": "assets/depth/photo_001.webp",
+      "avgColor": [
+        193,
+        177,
+        155
+      ],
+      "caption": "em iu đi biển với ai? ❄️"
+    },
+    {
+      "id": "photo_002",
+      "thumb": "assets/thumbs/photo_002.webp",
+      "full": "assets/full/photo_002.webp",
+      "depth": "assets/depth/photo_002.webp",
+      "avgColor": [
+        139,
+        104,
+        89
+      ],
+      "caption": "anh iu thích nhất ảnh này ^^ ❄️"
+    },
+    {
+      "id": "photo_003",
+      "thumb": "assets/thumbs/photo_003.webp",
+      "full": "assets/full/photo_003.webp",
+      "depth": "assets/depth/photo_003.webp",
+      "avgColor": [
+        150,
+        132,
+        120
+      ],
+      "caption": "Thật là ướt át ❄️"
+    },
+    {
+      "id": "photo_004",
+      "thumb": "assets/thumbs/photo_004.webp",
+      "full": "assets/full/photo_004.webp",
+      "depth": "assets/depth/photo_004.webp",
+      "avgColor": [
+        148,
+        150,
+        125
+      ],
+      "caption": "Đi với ai? ❄️"
+    },
+    {
+      "id": "photo_005",
+      "thumb": "assets/thumbs/photo_005.webp",
+      "full": "assets/full/photo_005.webp",
+      "depth": "assets/depth/photo_005.webp",
+      "avgColor": [
+        161,
+        143,
+        129
+      ],
+      "caption": "Đi với 'Duyên' ❄️"
+    },
+    {
+      "id": "photo_006",
+      "thumb": "assets/thumbs/photo_006.webp",
+      "full": "assets/full/photo_006.webp",
+      "depth": "assets/depth/photo_006.webp",
+      "avgColor": [
+        147,
+        121,
+        105
+      ],
+      "caption": "Nhìn ngon ❄️"
+    },
+    {
+      "id": "photo_007",
+      "thumb": "assets/thumbs/photo_007.webp",
+      "full": "assets/full/photo_007.webp",
+      "depth": "assets/depth/photo_007.webp",
+      "avgColor": [
+        135,
+        112,
+        96
+      ],
+      "caption": "makeup đồ xinh quá he -.- ❄️"
+    },
+    {
+      "id": "photo_008",
+      "thumb": "assets/thumbs/photo_008.webp",
+      "full": "assets/full/photo_008.webp",
+      "depth": "assets/depth/photo_008.webp",
+      "avgColor": [
+        27,
+        30,
+        32
+      ],
+      "caption": "Ngonnn ❄️"
+    },
+    {
+      "id": "photo_009",
+      "thumb": "assets/thumbs/photo_009.webp",
+      "full": "assets/full/photo_009.webp",
+      "depth": "assets/depth/photo_009.webp",
+      "avgColor": [
+        144,
+        113,
+        110
+      ],
+      "caption": "Ngon x2 ❄️"
+    },
+    {
+      "id": "photo_010",
+      "thumb": "assets/thumbs/photo_010.webp",
+      "full": "assets/full/photo_010.webp",
+      "depth": "assets/depth/photo_010.webp",
+      "avgColor": [
+        131,
+        105,
+        88
+      ],
+      "caption": "Vừa người vừa hoa quá tuỵt dời ❄️"
+    },
+    {
+      "id": "photo_011",
+      "thumb": "assets/thumbs/photo_011.webp",
+      "full": "assets/full/photo_011.webp",
+      "depth": "assets/depth/photo_011.webp",
+      "avgColor": [
+        83,
+        73,
+        64
+      ],
+      "caption": "đôi mình xinh ❄️"
+    },
+    {
+      "id": "photo_012",
+      "thumb": "assets/thumbs/photo_012.webp",
+      "full": "assets/full/photo_012.webp",
+      "depth": "assets/depth/photo_012.webp",
+      "avgColor": [
+        143,
+        118,
+        106
+      ],
+      "caption": "sao mà ngon v tr ❄️"
+    },
+    {
+      "id": "photo_013",
+      "thumb": "assets/thumbs/photo_013.webp",
+      "full": "assets/full/photo_013.webp",
+      "depth": "assets/depth/photo_013.webp",
+      "avgColor": [
+        113,
+        117,
+        100
+      ],
+      "caption": "cổ xinh, ảnh nhìn ngu ❄️"
+    },
+    {
+      "id": "photo_014",
+      "thumb": "assets/thumbs/photo_014.webp",
+      "full": "assets/full/photo_014.webp",
+      "depth": "assets/depth/photo_014.webp",
+      "avgColor": [
+        119,
+        105,
+        110
+      ],
+      "caption": "tuỵt ❄️"
+    },
+    {
+      "id": "photo_015",
+      "thumb": "assets/thumbs/photo_015.webp",
+      "full": "assets/full/photo_015.webp",
+      "depth": "assets/depth/photo_015.webp",
+      "avgColor": [
+        115,
+        88,
+        69
+      ],
+      "caption": "nàng thơ của anh ❄️"
+    },
+    {
+      "id": "photo_016",
+      "thumb": "assets/thumbs/photo_016.webp",
+      "full": "assets/full/photo_016.webp",
+      "depth": "assets/depth/photo_016.webp",
+      "avgColor": [
+        167,
+        135,
+        93
+      ],
+      "caption": "Hồi nào đây, mà cũng ngon ❄️"
+    },
+    {
+      "id": "photo_017",
+      "thumb": "assets/thumbs/photo_017.webp",
+      "full": "assets/full/photo_017.webp",
+      "depth": "assets/depth/photo_017.webp",
+      "avgColor": [
+        93,
+        87,
+        89
+      ],
+      "caption": "ẻm xinh, toi trẩu ❄️"
+    },
+    {
+      "id": "photo_018",
+      "thumb": "assets/thumbs/photo_018.webp",
+      "full": "assets/full/photo_018.webp",
+      "depth": "assets/depth/photo_018.webp",
+      "avgColor": [
+        179,
+        168,
+        153
+      ],
+      "caption": "xinh quá nè ❄️"
+    },
+    {
+      "id": "photo_019",
+      "thumb": "assets/thumbs/photo_019.webp",
+      "full": "assets/full/photo_019.webp",
+      "depth": "assets/depth/photo_019.webp",
+      "avgColor": [
+        73,
+        62,
+        50
+      ],
+      "caption": "thấy cổ kết tấm này :> ❄️"
+    },
+    {
+      "id": "photo_020",
+      "thumb": "assets/thumbs/photo_020.webp",
+      "full": "assets/full/photo_020.webp",
+      "depth": "assets/depth/photo_020.webp",
+      "avgColor": [
+        135,
+        131,
+        103
+      ],
+      "caption": "eiu trông cuti thía ❄️"
+    },
+    {
+      "id": "photo_021",
+      "thumb": "assets/thumbs/photo_021.webp",
+      "full": "assets/full/photo_021.webp",
+      "depth": "assets/depth/photo_021.webp",
+      "avgColor": [
+        120,
+        126,
+        97
+      ],
+      "caption": "xinh x10 ❄️"
+    },
+    {
+      "id": "photo_022",
+      "thumb": "assets/thumbs/photo_022.webp",
+      "full": "assets/full/photo_022.webp",
+      "depth": "assets/depth/photo_022.webp",
+      "avgColor": [
+        138,
+        112,
+        102
+      ],
+      "caption": "ngày đầu tiên của tụi mình ❄️"
+    },
+    {
+      "id": "photo_023",
+      "thumb": "assets/thumbs/photo_023.webp",
+      "full": "assets/full/photo_023.webp",
+      "depth": "assets/depth/photo_023.webp",
+      "avgColor": [
+        101,
+        107,
+        95
+      ],
+      "caption": "trắng ngon quá nè ❄️"
+    },
+    {
+      "id": "photo_024",
+      "thumb": "assets/thumbs/photo_024.webp",
+      "full": "assets/full/photo_024.webp",
+      "depth": "assets/depth/photo_024.webp",
+      "avgColor": [
+        136,
+        111,
+        89
+      ],
+      "caption": "tuỵt dời ❄️"
+    },
+    {
+      "id": "photo_026",
+      "thumb": "assets/thumbs/photo_026.webp",
+      "full": "assets/full/photo_026.webp",
+      "depth": "assets/depth/photo_026.webp",
+      "avgColor": [
+        57,
+        46,
+        28
+      ],
+      "caption": "lúc này ẻm sỉn k nhớ gì rồi nè =)), mà thưn ❄️"
+    },
+    {
+      "id": "photo_027",
+      "thumb": "assets/thumbs/photo_027.webp",
+      "full": "assets/full/photo_027.webp",
+      "depth": "assets/depth/photo_027.webp",
+      "avgColor": [
+        134,
+        112,
+        96
+      ],
+      "caption": "ngon quá ❄️"
+    },
+    {
+      "id": "photo_028",
+      "thumb": "assets/thumbs/photo_028.webp",
+      "full": "assets/full/photo_028.webp",
+      "depth": "assets/depth/photo_028.webp",
+      "avgColor": [
+        124,
+        107,
+        91
+      ],
+      "caption": "ngon quá nè ❄️"
+    },
+    {
+      "id": "photo_029",
+      "thumb": "assets/thumbs/photo_029.webp",
+      "full": "assets/full/photo_029.webp",
+      "depth": "assets/depth/photo_029.webp",
+      "avgColor": [
+        101,
+        90,
+        76
+      ],
+      "caption": "eiu đi làm tiệc dề ❄️"
+    },
+    {
+      "id": "photo_030",
+      "thumb": "assets/thumbs/photo_030.webp",
+      "full": "assets/full/photo_030.webp",
+      "depth": "assets/depth/photo_030.webp",
+      "avgColor": [
+        117,
+        96,
+        87
+      ],
+      "caption": "mấy tấm này là dụ tandat ❄️"
+    },
+    {
+      "id": "photo_031",
+      "thumb": "assets/thumbs/photo_031.webp",
+      "full": "assets/full/photo_031.webp",
+      "depth": "assets/depth/photo_031.webp",
+      "avgColor": [
+        128,
+        104,
+        92
+      ],
+      "caption": "makeup đồ he (toi đã dận) ❄️"
+    },
+    {
+      "id": "photo_032",
+      "thumb": "assets/thumbs/photo_032.webp",
+      "full": "assets/full/photo_032.webp",
+      "depth": "assets/depth/photo_032.webp",
+      "avgColor": [
+        155,
+        145,
+        133
+      ],
+      "caption": "dụ tandat ❄️"
+    },
+    {
+      "id": "photo_033",
+      "thumb": "assets/thumbs/photo_033.webp",
+      "full": "assets/full/photo_033.webp",
+      "depth": "assets/depth/photo_033.webp",
+      "avgColor": [
+        66,
+        58,
+        47
+      ],
+      "caption": "cũng ngon ❄️"
+    },
+    {
+      "id": "photo_034",
+      "thumb": "assets/thumbs/photo_034.webp",
+      "full": "assets/full/photo_034.webp",
+      "depth": "assets/depth/photo_034.webp",
+      "avgColor": [
+        113,
+        98,
+        82
+      ],
+      "caption": "anh iu nhìn múp, ẻm múp hơn ❄️"
+    },
+    {
+      "id": "photo_035",
+      "thumb": "assets/thumbs/photo_035.webp",
+      "full": "assets/full/photo_035.webp",
+      "depth": "assets/depth/photo_035.webp",
+      "avgColor": [
+        125,
+        98,
+        79
+      ],
+      "caption": "hmm hmm (ẻm ngon) ❄️"
+    },
+    {
+      "id": "photo_036",
+      "thumb": "assets/thumbs/photo_036.webp",
+      "full": "assets/full/photo_036.webp",
+      "depth": "assets/depth/photo_036.webp",
+      "avgColor": [
+        124,
+        110,
+        102
+      ],
+      "caption": "dụ tandat nữa nè ❄️"
+    },
+    {
+      "id": "photo_037",
+      "thumb": "assets/thumbs/photo_037.webp",
+      "full": "assets/full/photo_037.webp",
+      "depth": "assets/depth/photo_037.webp",
+      "avgColor": [
+        123,
+        129,
+        122
+      ],
+      "caption": "chụp v chỉ có dụ tandat thôi ❄️"
+    },
+    {
+      "id": "photo_038",
+      "thumb": "assets/thumbs/photo_038.webp",
+      "full": "assets/full/photo_038.webp",
+      "depth": "assets/depth/photo_038.webp",
+      "avgColor": [
+        112,
+        109,
+        115
+      ],
+      "caption": "hmm hmm, tấm chụp đứng duy nhất ❄️"
+    },
+    {
+      "id": "photo_039",
+      "thumb": "assets/thumbs/photo_039.webp",
+      "full": "assets/full/photo_039.webp",
+      "depth": "assets/depth/photo_039.webp",
+      "avgColor": [
+        121,
+        127,
+        118
+      ],
+      "caption": "tôi mê ớ ❄️"
+    },
+    {
+      "id": "photo_040",
+      "thumb": "assets/thumbs/photo_040.webp",
+      "full": "assets/full/photo_040.webp",
+      "depth": "assets/depth/photo_040.webp",
+      "avgColor": [
+        106,
+        145,
+        177
+      ],
+      "caption": "nhìn kìa, quá ngonnn ❄️"
+    }
+  ],
+  "mosaic": {
+    "cols": 25,
+    "rows": 32,
+    "cellSize": 128,
+    "cells": [
+      {
+        "x": 12,
+        "y": 0,
+        "photoId": "photo_016",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 0,
+        "photoId": "photo_001",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 1,
+        "photoId": "photo_020",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 1,
+        "photoId": "photo_016",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 9,
+        "y": 2,
+        "photoId": "photo_001",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 10,
+        "y": 2,
+        "photoId": "photo_016",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 11,
+        "y": 2,
+        "photoId": "photo_004",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 2,
+        "photoId": "photo_018",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 2,
+        "photoId": "photo_005",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 14,
+        "y": 2,
+        "photoId": "photo_016",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 15,
+        "y": 2,
+        "photoId": "photo_021",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 16,
+        "y": 2,
+        "photoId": "photo_001",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 10,
+        "y": 3,
+        "photoId": "photo_004",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 11,
+        "y": 3,
+        "photoId": "photo_016",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 3,
+        "photoId": "photo_024",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 3,
+        "photoId": "photo_018",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 14,
+        "y": 3,
+        "photoId": "photo_006",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 15,
+        "y": 3,
+        "photoId": "photo_020",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 11,
+        "y": 4,
+        "photoId": "photo_001",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 4,
+        "photoId": "photo_016",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 4,
+        "photoId": "photo_032",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 14,
+        "y": 4,
+        "photoId": "photo_004",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 11,
+        "y": 5,
+        "photoId": "photo_021",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 5,
+        "photoId": "photo_003",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 13,
+        "y": 5,
+        "photoId": "photo_002",
+        "tint": "#FFC83D",
+        "role": "star"
+      },
+      {
+        "x": 14,
+        "y": 5,
+        "photoId": "photo_024",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 10,
+        "y": 6,
+        "photoId": "photo_007",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 11,
+        "y": 6,
+        "photoId": "photo_018",
+        "tint": "#FFE066",
+        "role": "star"
+      },
+      {
+        "x": 14,
+        "y": 6,
+        "photoId": "photo_027",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 15,
+        "y": 6,
+        "photoId": "photo_010",
+        "tint": "#FFD700",
+        "role": "star"
+      },
+      {
+        "x": 12,
+        "y": 7,
+        "photoId": "photo_013",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 8,
+        "photoId": "photo_023",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 9,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 9,
+        "photoId": "photo_009",
+        "tint": "#FB7185",
+        "role": "ornament"
+      },
+      {
+        "x": 13,
+        "y": 9,
+        "photoId": "photo_021",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 10,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 10,
+        "photoId": "photo_023",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 10,
+        "photoId": "photo_037",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 10,
+        "photoId": "photo_029",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 10,
+        "photoId": "photo_034",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 11,
+        "photoId": "photo_021",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 11,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 11,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 11,
+        "photoId": "photo_023",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 11,
+        "photoId": "photo_028",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 11,
+        "photoId": "photo_011",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 11,
+        "photoId": "photo_033",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 12,
+        "photoId": "photo_020",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 12,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 12,
+        "photoId": "photo_019",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 12,
+        "photoId": "photo_002",
+        "tint": "#F43F5E",
+        "role": "ornament"
+      },
+      {
+        "x": 12,
+        "y": 12,
+        "photoId": "photo_026",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 12,
+        "photoId": "photo_036",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 12,
+        "photoId": "photo_035",
+        "tint": "#FACC15",
+        "role": "ornament"
+      },
+      {
+        "x": 15,
+        "y": 12,
+        "photoId": "photo_029",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 12,
+        "photoId": "photo_034",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 13,
+        "photoId": "photo_021",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 13,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 13,
+        "photoId": "photo_023",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 13,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 13,
+        "photoId": "photo_017",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 13,
+        "photoId": "photo_011",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 13,
+        "photoId": "photo_033",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 13,
+        "photoId": "photo_015",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 13,
+        "photoId": "photo_028",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 13,
+        "photoId": "photo_030",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 13,
+        "photoId": "photo_019",
+        "tint": "#166534",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 14,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 14,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 14,
+        "photoId": "photo_031",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 14,
+        "photoId": "photo_004",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 14,
+        "photoId": "photo_029",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 15,
+        "photoId": "photo_021",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 15,
+        "photoId": "photo_032",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 15,
+        "photoId": "photo_016",
+        "tint": "#FACC15",
+        "role": "ornament"
+      },
+      {
+        "x": 12,
+        "y": 15,
+        "photoId": "photo_038",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 15,
+        "photoId": "photo_036",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 15,
+        "photoId": "photo_005",
+        "tint": "#FACC15",
+        "role": "ornament"
+      },
+      {
+        "x": 15,
+        "y": 15,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 16,
+        "photoId": "photo_012",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 16,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 16,
+        "photoId": "photo_027",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 16,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 16,
+        "photoId": "photo_022",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 16,
+        "photoId": "photo_034",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 16,
+        "photoId": "photo_023",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 16,
+        "photoId": "photo_026",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 16,
+        "photoId": "photo_007",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 17,
+        "photoId": "photo_004",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 17,
+        "photoId": "photo_003",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 17,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 17,
+        "photoId": "photo_028",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 17,
+        "photoId": "photo_010",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 17,
+        "photoId": "photo_035",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 17,
+        "photoId": "photo_014",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 17,
+        "photoId": "photo_017",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 17,
+        "photoId": "photo_015",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 17,
+        "photoId": "photo_009",
+        "tint": "#F43F5E",
+        "role": "ornament"
+      },
+      {
+        "x": 17,
+        "y": 17,
+        "photoId": "photo_011",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 6,
+        "y": 18,
+        "photoId": "photo_021",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 18,
+        "photoId": "photo_030",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 18,
+        "photoId": "photo_006",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 18,
+        "photoId": "photo_031",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 18,
+        "photoId": "photo_002",
+        "tint": "#E11D48",
+        "role": "ornament"
+      },
+      {
+        "x": 11,
+        "y": 18,
+        "photoId": "photo_038",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 18,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 18,
+        "photoId": "photo_033",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 18,
+        "photoId": "photo_032",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 18,
+        "photoId": "photo_012",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 18,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 18,
+        "photoId": "photo_029",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 18,
+        "photoId": "photo_036",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 5,
+        "y": 19,
+        "photoId": "photo_024",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 6,
+        "y": 19,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 19,
+        "photoId": "photo_027",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 19,
+        "photoId": "photo_022",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 19,
+        "photoId": "photo_007",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 19,
+        "photoId": "photo_034",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 19,
+        "photoId": "photo_023",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 19,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 19,
+        "photoId": "photo_019",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 19,
+        "photoId": "photo_026",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 19,
+        "photoId": "photo_003",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 19,
+        "photoId": "photo_017",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 19,
+        "photoId": "photo_028",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 19,
+        "photoId": "photo_004",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 19,
+        "y": 19,
+        "photoId": "photo_035",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 20,
+        "photoId": "photo_010",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 20,
+        "photoId": "photo_018",
+        "tint": "#FFFFFF",
+        "role": "ornament"
+      },
+      {
+        "x": 12,
+        "y": 20,
+        "photoId": "photo_005",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 20,
+        "photoId": "photo_015",
+        "tint": "#1B6B3A",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 20,
+        "photoId": "photo_014",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 21,
+        "photoId": "photo_021",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 21,
+        "photoId": "photo_006",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 21,
+        "photoId": "photo_031",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 21,
+        "photoId": "photo_030",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 21,
+        "photoId": "photo_038",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 21,
+        "photoId": "photo_012",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 21,
+        "photoId": "photo_032",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 22,
+        "photoId": "photo_008",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 22,
+        "photoId": "photo_009",
+        "tint": "#FB7185",
+        "role": "ornament"
+      },
+      {
+        "x": 10,
+        "y": 22,
+        "photoId": "photo_024",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 22,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 22,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 22,
+        "photoId": "photo_002",
+        "tint": "#F43F5E",
+        "role": "ornament"
+      },
+      {
+        "x": 14,
+        "y": 22,
+        "photoId": "photo_027",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 22,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 22,
+        "photoId": "photo_036",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 23,
+        "photoId": "photo_033",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 23,
+        "photoId": "photo_007",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 23,
+        "photoId": "photo_019",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 23,
+        "photoId": "photo_008",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 23,
+        "photoId": "photo_001",
+        "tint": "#FACC15",
+        "role": "ornament"
+      },
+      {
+        "x": 12,
+        "y": 23,
+        "photoId": "photo_011",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 23,
+        "photoId": "photo_022",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 23,
+        "photoId": "photo_004",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 23,
+        "photoId": "photo_029",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 23,
+        "photoId": "photo_018",
+        "tint": "#FFFFFF",
+        "role": "ornament"
+      },
+      {
+        "x": 17,
+        "y": 23,
+        "photoId": "photo_003",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 5,
+        "y": 24,
+        "photoId": "photo_034",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 6,
+        "y": 24,
+        "photoId": "photo_005",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 24,
+        "photoId": "photo_009",
+        "tint": "#E11D48",
+        "role": "ornament"
+      },
+      {
+        "x": 8,
+        "y": 24,
+        "photoId": "photo_010",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 24,
+        "photoId": "photo_026",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 24,
+        "photoId": "photo_035",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 24,
+        "photoId": "photo_028",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 24,
+        "photoId": "photo_023",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 24,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 24,
+        "photoId": "photo_021",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 24,
+        "photoId": "photo_006",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 24,
+        "photoId": "photo_015",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 24,
+        "photoId": "photo_040",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 24,
+        "photoId": "photo_031",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 19,
+        "y": 24,
+        "photoId": "photo_032",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 4,
+        "y": 25,
+        "photoId": "photo_033",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 5,
+        "y": 25,
+        "photoId": "photo_019",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 6,
+        "y": 25,
+        "photoId": "photo_008",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 25,
+        "photoId": "photo_011",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 25,
+        "photoId": "photo_030",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 25,
+        "photoId": "photo_017",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 25,
+        "photoId": "photo_026",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 25,
+        "photoId": "photo_024",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 25,
+        "photoId": "photo_014",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 25,
+        "photoId": "photo_012",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 25,
+        "photoId": "photo_001",
+        "tint": "#FFFFFF",
+        "role": "ornament"
+      },
+      {
+        "x": 15,
+        "y": 25,
+        "photoId": "photo_038",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 25,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 25,
+        "photoId": "photo_036",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 25,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 19,
+        "y": 25,
+        "photoId": "photo_016",
+        "tint": "#FFD166",
+        "role": "ornament"
+      },
+      {
+        "x": 20,
+        "y": 25,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 2,
+        "y": 26,
+        "photoId": "photo_027",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 3,
+        "y": 26,
+        "photoId": "photo_033",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 4,
+        "y": 26,
+        "photoId": "photo_019",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 5,
+        "y": 26,
+        "photoId": "photo_018",
+        "tint": "#FFFFFF",
+        "role": "ornament"
+      },
+      {
+        "x": 6,
+        "y": 26,
+        "photoId": "photo_029",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 26,
+        "photoId": "photo_022",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 26,
+        "photoId": "photo_007",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 26,
+        "photoId": "photo_004",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 26,
+        "photoId": "photo_008",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 26,
+        "photoId": "photo_011",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 26,
+        "photoId": "photo_034",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 26,
+        "photoId": "photo_023",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 26,
+        "photoId": "photo_037",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 26,
+        "photoId": "photo_040",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 26,
+        "photoId": "photo_003",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 26,
+        "photoId": "photo_028",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 26,
+        "photoId": "photo_010",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 19,
+        "y": 26,
+        "photoId": "photo_005",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 20,
+        "y": 26,
+        "photoId": "photo_035",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 21,
+        "y": 26,
+        "photoId": "photo_014",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 22,
+        "y": 26,
+        "photoId": "photo_017",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 1,
+        "y": 27,
+        "photoId": "photo_021",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 2,
+        "y": 27,
+        "photoId": "photo_026",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 3,
+        "y": 27,
+        "photoId": "photo_006",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 4,
+        "y": 27,
+        "photoId": "photo_015",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 5,
+        "y": 27,
+        "photoId": "photo_033",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 6,
+        "y": 27,
+        "photoId": "photo_031",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 7,
+        "y": 27,
+        "photoId": "photo_019",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 8,
+        "y": 27,
+        "photoId": "photo_029",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 9,
+        "y": 27,
+        "photoId": "photo_030",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 10,
+        "y": 27,
+        "photoId": "photo_011",
+        "tint": "#14532D",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 27,
+        "photoId": "photo_032",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 12,
+        "y": 27,
+        "photoId": "photo_038",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 13,
+        "y": 27,
+        "photoId": "photo_024",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 14,
+        "y": 27,
+        "photoId": "photo_013",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 15,
+        "y": 27,
+        "photoId": "photo_012",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 16,
+        "y": 27,
+        "photoId": "photo_036",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 17,
+        "y": 27,
+        "photoId": "photo_020",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 18,
+        "y": 27,
+        "photoId": "photo_027",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 19,
+        "y": 27,
+        "photoId": "photo_039",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 20,
+        "y": 27,
+        "photoId": "photo_007",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 21,
+        "y": 27,
+        "photoId": "photo_022",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 22,
+        "y": 27,
+        "photoId": "photo_004",
+        "tint": "#15803D",
+        "role": "leaves"
+      },
+      {
+        "x": 23,
+        "y": 27,
+        "photoId": "photo_034",
+        "tint": "#1E7A46",
+        "role": "leaves"
+      },
+      {
+        "x": 11,
+        "y": 28,
+        "photoId": "photo_002",
+        "tint": "#8B5A2B",
+        "role": "trunk"
+      },
+      {
+        "x": 12,
+        "y": 28,
+        "photoId": "photo_015",
+        "tint": "#7C4A21",
+        "role": "trunk"
+      },
+      {
+        "x": 13,
+        "y": 28,
+        "photoId": "photo_035",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 11,
+        "y": 29,
+        "photoId": "photo_015",
+        "tint": "#7C4A21",
+        "role": "trunk"
+      },
+      {
+        "x": 12,
+        "y": 29,
+        "photoId": "photo_002",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 13,
+        "y": 29,
+        "photoId": "photo_010",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 11,
+        "y": 30,
+        "photoId": "photo_035",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 12,
+        "y": 30,
+        "photoId": "photo_031",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 13,
+        "y": 30,
+        "photoId": "photo_002",
+        "tint": "#8B5A2B",
+        "role": "trunk"
+      },
+      {
+        "x": 10,
+        "y": 31,
+        "photoId": "photo_015",
+        "tint": "#6B3F1D",
+        "role": "trunk"
+      },
+      {
+        "x": 11,
+        "y": 31,
+        "photoId": "photo_024",
+        "tint": "#8B5A2B",
+        "role": "trunk"
+      },
+      {
+        "x": 12,
+        "y": 31,
+        "photoId": "photo_010",
+        "tint": "#7C4A21",
+        "role": "trunk"
+      },
+      {
+        "x": 13,
+        "y": 31,
+        "photoId": "photo_030",
+        "tint": "#7C4A21",
+        "role": "trunk"
+      },
+      {
+        "x": 14,
+        "y": 31,
+        "photoId": "photo_006",
+        "tint": "#8B5A2B",
+        "role": "trunk"
+      }
+    ]
+  }
+}

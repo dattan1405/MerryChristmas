@@ -1,0 +1,5 @@
+pillow>=10.0
+numpy>=1.26
+torch>=2.2
+transformers>=4.44
+pillow-heif>=0.16

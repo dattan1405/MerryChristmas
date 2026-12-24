@@ -1,0 +1,11 @@
+node_modules/
+.venv/
+dist/
+scripts/.preprocess_state.json
+scripts/placeholder_photos/
+
+# Ảnh gốc riêng tư — bỏ comment nếu muốn commit ảnh gốc lên repo
+raw_photos/
+
+# File nhạc riêng tư (tùy chọn)
+public/audio/*.mp3
