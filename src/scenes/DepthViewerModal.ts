@@ -541,6 +541,16 @@ export class DepthViewerModal {
     }
   }
 
+  /** Preload module Three.js khi trình duyệt rảnh để mở ảnh 2.5D lần đầu nhanh hơn. */
+  preload(): void {
+    if (this.three || this.webglFailed) return;
+    void import('three')
+      .then((THREE) => {
+        this.three = THREE;
+      })
+      .catch(() => undefined);
+  }
+
   // ---------- Three.js ----------
   private ensureThree(): Promise<boolean> {
     if (this.renderer) return Promise.resolve(true);

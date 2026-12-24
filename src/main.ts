@@ -462,7 +462,7 @@ async function boot(): Promise<void> {
           window.setTimeout(() => {
             modal.open(id);
             resolve();
-          }, 520);
+          }, 180);
         });
       })
       .finally(() => {
@@ -549,6 +549,10 @@ async function boot(): Promise<void> {
       window.setTimeout(() => {
         frost.destroy();
         frostRoot.remove();
+        // Preload Three.js sau khi người dùng đã vào màn chính
+        const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+        if (ric) ric(() => modal.preload());
+        else modal.preload();
       }, 1150);
     },
   });

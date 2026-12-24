@@ -432,11 +432,9 @@ body.frost-open {
   gap: 12px 20px;
   height: 73px;
   padding: 0 clamp(16px, 3vw, 40px);
-  background: rgba(244, 239, 228, 0.86);
+  background: rgba(244, 239, 228, 0.96);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px) saturate(1.08);
-  -webkit-backdrop-filter: blur(14px) saturate(1.08);
-  transition: background 0.35s ease, border-color 0.35s ease;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .brand {
@@ -812,7 +810,7 @@ body.frost-open {
 
 .view.active {
   display: block;
-  animation: viewIn 0.55s var(--ease-out) both;
+  animation: viewIn 0.2s var(--ease-out) both;
 }
 
 @keyframes viewIn {
@@ -1199,11 +1197,9 @@ body.frost-open {
 }
 
 .tree-layout .tree-actions .btn-quiet {
-  background: rgba(246, 241, 230, 0.08);
+  background: rgba(12, 33, 27, 0.72);
   border-color: rgba(246, 241, 230, 0.3);
   color: var(--cream);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .tree-layout .tree-actions .btn-quiet:hover:not(:disabled) {
@@ -1222,13 +1218,11 @@ body.frost-open {
   gap: 2px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(6, 21, 18, 0.62);
+  background: rgba(6, 21, 18, 0.86);
   border: 1px solid rgba(246, 241, 230, 0.16);
   box-shadow:
     0 14px 30px -16px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
 
 .tool-btn {
@@ -1312,12 +1306,10 @@ body.frost-open {
   display: grid;
   place-items: center;
   padding: clamp(10px, 2vw, 28px);
-  background: rgba(7, 17, 14, 0.8);
-  backdrop-filter: blur(16px) saturate(1.08);
-  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+  background: rgba(7, 17, 14, 0.9);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s;
+  transition: opacity 0.22s ease, visibility 0.22s;
 }
 
 .modal.open {
@@ -1703,12 +1695,10 @@ body.frost-open {
   justify-content: center;
   padding: clamp(14px, 3vw, 36px);
   overflow-y: auto;
-  background: rgba(8, 20, 16, 0.84);
-  backdrop-filter: blur(14px) saturate(1.05);
-  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  background: rgba(8, 20, 16, 0.92);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s;
+  transition: opacity 0.22s ease, visibility 0.22s;
 }
 
 .card-overlay.open {

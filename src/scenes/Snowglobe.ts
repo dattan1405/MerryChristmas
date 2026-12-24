@@ -23,6 +23,8 @@ interface PhotoBody {
   radius: number;
   img: HTMLImageElement;
   loaded: boolean;
+  sprite?: HTMLCanvasElement;
+  spriteHalf?: number;
 }
 
 interface DecoBody {
@@ -180,6 +182,7 @@ export class Snowglobe {
       const pb: PhotoBody = { body, photo, kind, radius, img, loaded: false };
       img.onload = () => {
         pb.loaded = true;
+        pb.sprite = this.buildPhotoSprite(pb);
       };
       img.src = assetUrl(photo.thumb);
       this.photoBodies.push(pb);
@@ -446,25 +449,39 @@ export class Snowglobe {
     }
   }
 
-  private drawPhoto(ctx: CanvasRenderingContext2D, pb: PhotoBody): void {
-    const { body, kind, radius, img, loaded } = pb;
-    ctx.save();
-    ctx.translate(body.position.x, body.position.y);
-    ctx.rotate(body.angle);
+  /** Vẽ sẵn quả châu / polaroid vào offscreen canvas 1 lần để vòng lặp 60fps chỉ còn 1 drawImage. */
+  private buildPhotoSprite(pb: PhotoBody): HTMLCanvasElement | undefined {
+    const { kind, radius, img } = pb;
+    const half = Math.ceil(radius + 22);
+    pb.spriteHalf = half;
+    const c = document.createElement('canvas');
+    c.width = Math.round(half * 2 * this.dpr);
+    c.height = Math.round(half * 2 * this.dpr);
+    const ctx = c.getContext('2d');
+    if (!ctx) return undefined;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, half * this.dpr, half * this.dpr);
+    this.paintPhoto(ctx, kind, radius, img, true);
+    return c;
+  }
 
+  private paintPhoto(
+    ctx: CanvasRenderingContext2D,
+    kind: 'ornament' | 'polaroid',
+    radius: number,
+    img: HTMLImageElement,
+    loaded: boolean,
+  ): void {
     if (kind === 'ornament') {
       const r = radius;
-      // Bóng đổ
-      ctx.shadowColor = 'rgba(0,0,0,0.35)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 4;
+      // Bóng đổ mềm (không dùng shadowBlur trong loop)
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.arc(0, 4, r + 3, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = '#fff7e0';
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.shadowBlur = 0;
-      ctx.shadowOffsetY = 0;
 
       // Ảnh được cắt tròn bên trong quả châu
       ctx.save();
@@ -510,7 +527,6 @@ export class Snowglobe {
       ctx.beginPath();
       ctx.arc(0, -r - 11, 4.2, 0, Math.PI * 2);
       ctx.stroke();
-      if (this.visited.has(pb.photo.id)) this.drawSeenBadge(ctx, r * 0.74, -r * 0.74, 8);
     } else {
       const half = radius * 0.98;
       const size = half * 2;
@@ -530,15 +546,13 @@ export class Snowglobe {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.shadowColor = 'rgba(0,0,0,0.35)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 4;
+      // Bóng đổ mềm (không dùng shadowBlur trong loop)
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      this.roundRect(ctx, -half - 2, -half + 4, size + 4, size + 2, 8);
+      ctx.fill();
       ctx.fillStyle = '#fffaf0';
       this.roundRect(ctx, -half, -half, size, size, 6);
       ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.shadowBlur = 0;
-      ctx.shadowOffsetY = 0;
 
       const margin = 5;
       const pw = size - margin * 2;
@@ -560,7 +574,28 @@ export class Snowglobe {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('♥', 0, half - 11);
-      if (this.visited.has(pb.photo.id)) this.drawSeenBadge(ctx, half - 12, -half + 14, 8);
+    }
+  }
+
+  private drawPhoto(ctx: CanvasRenderingContext2D, pb: PhotoBody): void {
+    const { body, kind, radius, img, loaded, sprite, spriteHalf } = pb;
+    ctx.save();
+    ctx.translate(body.position.x, body.position.y);
+    ctx.rotate(body.angle);
+
+    if (sprite && spriteHalf) {
+      ctx.drawImage(sprite, -spriteHalf, -spriteHalf, spriteHalf * 2, spriteHalf * 2);
+    } else {
+      this.paintPhoto(ctx, kind, radius, img, loaded);
+    }
+
+    if (this.visited.has(pb.photo.id)) {
+      if (kind === 'ornament') {
+        this.drawSeenBadge(ctx, radius * 0.74, -radius * 0.74, 8);
+      } else {
+        const half = radius * 0.98;
+        this.drawSeenBadge(ctx, half - 12, -half + 14, 8);
+      }
     }
 
     ctx.restore();
@@ -568,13 +603,14 @@ export class Snowglobe {
 
   private drawSeenBadge(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.25)';
-    ctx.shadowBlur = 4;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.beginPath();
+    ctx.arc(x, y + 1, r + 1, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#f2ecdf';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowColor = 'transparent';
     ctx.strokeStyle = 'rgba(20,59,49,0.35)';
     ctx.lineWidth = 1;
     ctx.stroke();

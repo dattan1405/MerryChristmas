@@ -138,6 +138,8 @@ export class TreeMosaic {
   private readonly bulbs: GarlandBulb[];
   private readonly bokeh: Bokeh[] = [];
   private readonly sprites = new Map<string, HTMLCanvasElement>();
+  private readonly tileSprites = new Map<string, HTMLCanvasElement>();
+  private readonly atmoSprites = new Map<string, HTMLCanvasElement>();
   private readonly header?: HTMLElement;
   private readonly reduced = prefersReducedMotion();
   private readonly resizeObserver: ResizeObserver;
@@ -304,7 +306,7 @@ export class TreeMosaic {
     const wx = (cell.x + 0.5) * this.cs;
     const wy = (cell.y + 0.5) * this.cs;
     const target = this.clampView(ns, this.cssW / 2 - wx * ns, this.cssH / 2 - wy * ns);
-    const ok = await this.animateTo(target, 720);
+    const ok = await this.animateTo(target, 420);
     if (!ok) return null;
     this.highlight = { x: cell.x, y: cell.y, until: this.time + 3 };
     this.showTipFor(cell, 3000);
@@ -365,7 +367,7 @@ export class TreeMosaic {
     const h = Math.max(1, Math.floor(rect.height));
     this.cssW = w;
     this.cssH = h;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
     this.resetView(false);
@@ -664,6 +666,64 @@ export class TreeMosaic {
     ctx.globalAlpha = 1;
   }
 
+  /** Cache sprite ảnh đã bo góc + bóng đổ + viền vai trò để tránh clip()/roundRect() 249 lần mỗi frame. */
+  private getTileSprite(cell: MosaicCell, img: HTMLImageElement | undefined): HTMLCanvasElement | null {
+    if (!img || !img.complete || img.naturalWidth === 0) return null;
+    const key = `${cell.photoId}|${cell.role}|${cell.tint}`;
+    const cached = this.tileSprites.get(key);
+    if (cached) return cached;
+    const pad = 10;
+    const size = this.cs - TILE_GAP * 2;
+    const c = document.createElement('canvas');
+    c.width = this.cs + pad * 2;
+    c.height = this.cs + pad * 2;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    const px = pad + TILE_GAP;
+    const py = pad + TILE_GAP;
+
+    // bóng đổ mảnh (không blur)
+    g.fillStyle = 'rgba(0,0,0,0.36)';
+    this.roundRect(g, px + 3, py + 6, size, size, TILE_RADIUS);
+    g.fill();
+
+    // ảnh gốc bo góc, không phủ tint
+    g.save();
+    this.roundRect(g, px, py, size, size, TILE_RADIUS);
+    g.clip();
+    g.drawImage(img, px, py, size, size);
+    g.restore();
+
+    // viền màu theo vai trò
+    const bw = Math.min(BORDER_W[cell.role], size / 4);
+    g.strokeStyle = hexToRgba(cell.tint, BORDER_A[cell.role]);
+    g.lineWidth = bw;
+    this.roundRect(g, px + bw / 2, py + bw / 2, size - bw, size - bw, Math.max(2, TILE_RADIUS - bw / 2));
+    g.stroke();
+
+    this.tileSprites.set(key, c);
+    return c;
+  }
+
+  /** Cache gradient lớn (quầng sáng, mặt tuyết) 1 lần để drawAtmosphere không tạo gradient mỗi frame. */
+  private getRadialSprite(key: string, stops: [number, string][]): HTMLCanvasElement {
+    const cached = this.atmoSprites.get(key);
+    if (cached) return cached;
+    const s = 256;
+    const c = document.createElement('canvas');
+    c.width = s;
+    c.height = s;
+    const g = c.getContext('2d');
+    if (g) {
+      const grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      for (const [pos, col] of stops) grad.addColorStop(pos, col);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+    }
+    this.atmoSprites.set(key, c);
+    return c;
+  }
+
   /** Quầng sáng, cột sáng, bokeh, hào quang ngôi sao và mặt tuyết — vẽ trong toạ độ màn hình. */
   private drawAtmosphere(ctx: CanvasRenderingContext2D, cssW: number, cssH: number): void {
     const { cs, scale, tx, ty, time, worldW, worldH } = this;
@@ -674,31 +734,29 @@ export class TreeMosaic {
     const treeH = worldH * scale;
     const topY = ty;
 
-    // Quầng sáng ấm mềm rọi từ đỉnh xuống (không viền cạnh cứng)
+    // Quầng sáng ấm mềm rọi từ đỉnh xuống (sprite cache sẵn)
+    const beamSprite = this.getRadialSprite('beam', [
+      [0, 'rgba(255, 232, 178, 0.22)'],
+      [0.28, 'rgba(220, 214, 168, 0.09)'],
+      [0.62, 'rgba(92, 160, 128, 0.04)'],
+      [1, 'rgba(20, 60, 48, 0)'],
+    ]);
     ctx.save();
     ctx.translate(cx, topY + treeH * 0.36);
     ctx.scale(0.86, 1.24);
     const beamR = treeW * 0.88;
-    const beam = ctx.createRadialGradient(0, -beamR * 0.28, 0, 0, 0, beamR);
-    beam.addColorStop(0, 'rgba(255, 232, 178, 0.22)');
-    beam.addColorStop(0.28, 'rgba(220, 214, 168, 0.09)');
-    beam.addColorStop(0.62, 'rgba(92, 160, 128, 0.04)');
-    beam.addColorStop(1, 'rgba(20, 60, 48, 0)');
-    ctx.fillStyle = beam;
-    ctx.beginPath();
-    ctx.arc(0, 0, beamR, 0, TAU);
-    ctx.fill();
+    ctx.drawImage(beamSprite, -beamR, -beamR * 1.28, beamR * 2, beamR * 2);
     ctx.restore();
 
     // Quầng xanh ngọc ấm phía sau thân cây
+    const glowSprite = this.getRadialSprite('glow', [
+      [0, 'rgba(96, 176, 138, 0.26)'],
+      [0.45, 'rgba(58, 122, 98, 0.11)'],
+      [1, 'rgba(24, 68, 56, 0)'],
+    ]);
     const gy = ty + treeH * 0.46;
     const glowR = Math.max(treeW, treeH) * 0.66;
-    const glow = ctx.createRadialGradient(cx, gy, 0, cx, gy, glowR);
-    glow.addColorStop(0, 'rgba(96, 176, 138, 0.26)');
-    glow.addColorStop(0.45, 'rgba(58, 122, 98, 0.11)');
-    glow.addColorStop(1, 'rgba(24, 68, 56, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(cx - glowR, gy - glowR, glowR * 2, glowR * 2);
+    ctx.drawImage(glowSprite, cx - glowR, gy - glowR, glowR * 2, glowR * 2);
 
     // Bokeh trôi lơ lửng
     for (const b of this.bokeh) {
@@ -741,19 +799,17 @@ export class TreeMosaic {
     ctx.restore();
 
     // Mặt tuyết sáng dịu dưới chân cây
+    const snowSprite = this.getRadialSprite('snow', [
+      [0, 'rgba(228, 238, 226, 0.36)'],
+      [0.55, 'rgba(190, 214, 200, 0.12)'],
+      [1, 'rgba(160, 190, 176, 0)'],
+    ]);
     const baseY = ty + worldH * scale - unit * 0.16;
     ctx.save();
     ctx.translate(cx, baseY);
     ctx.scale(1, 0.16);
     const snowR = treeW * 0.54;
-    const snow = ctx.createRadialGradient(0, 0, 0, 0, 0, snowR);
-    snow.addColorStop(0, 'rgba(228, 238, 226, 0.36)');
-    snow.addColorStop(0.55, 'rgba(190, 214, 200, 0.12)');
-    snow.addColorStop(1, 'rgba(160, 190, 176, 0)');
-    ctx.fillStyle = snow;
-    ctx.beginPath();
-    ctx.arc(0, 0, snowR, 0, TAU);
-    ctx.fill();
+    ctx.drawImage(snowSprite, -snowR, -snowR, snowR * 2, snowR * 2);
     ctx.restore();
   }
 
@@ -803,43 +859,41 @@ export class TreeMosaic {
         const size = cs - TILE_GAP * 2;
         const photo = this.photoMap.get(cell.photoId);
         const img = this.images.get(cell.photoId);
+        const bw = Math.min(BORDER_W[cell.role], size / 4);
+        const tileSprite = this.getTileSprite(cell, img);
 
-        // bóng đổ mảnh (không blur để giữ 60fps)
-        ctx.fillStyle = 'rgba(0,0,0,0.36)';
-        this.roundRect(ctx, px + 3, py + 6, size, size, TILE_RADIUS);
-        ctx.fill();
-
-        // ảnh gốc — vẽ nguyên màu, không phủ tint lên ảnh
-        ctx.save();
-        this.roundRect(ctx, px, py, size, size, TILE_RADIUS);
-        ctx.clip();
-        if (img && img.complete && img.naturalWidth > 0) {
-          ctx.drawImage(img, px, py, size, size);
+        if (tileSprite) {
+          ctx.drawImage(tileSprite, col * cs - 10, row * cs - 10);
         } else {
+          ctx.fillStyle = 'rgba(0,0,0,0.36)';
+          this.roundRect(ctx, px + 3, py + 6, size, size, TILE_RADIUS);
+          ctx.fill();
           const c = photo ? photo.avgColor : [120, 140, 120];
           ctx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
-          ctx.fillRect(px, py, size, size);
+          this.roundRect(ctx, px, py, size, size, TILE_RADIUS);
+          ctx.fill();
+          ctx.strokeStyle = hexToRgba(cell.tint, BORDER_A[cell.role]);
+          ctx.lineWidth = bw;
+          this.roundRect(ctx, px + bw / 2, py + bw / 2, size - bw, size - bw, Math.max(2, TILE_RADIUS - bw / 2));
+          ctx.stroke();
         }
-        ctx.restore();
 
-        // viền màu theo vai trò — tạo dáng cây thông mà không làm tối ảnh
-        const bw = Math.min(BORDER_W[cell.role], size / 4);
-        ctx.strokeStyle = hexToRgba(cell.tint, BORDER_A[cell.role]);
-        ctx.lineWidth = bw;
-        this.roundRect(ctx, px + bw / 2, py + bw / 2, size - bw, size - bw, Math.max(2, TILE_RADIUS - bw / 2));
-        ctx.stroke();
-
-        // ánh đèn nhấp nháy quanh quả châu & ngôi sao
+        // ánh đèn nhấp nháy quanh quả châu & ngôi sao (viền kép thay shadowBlur để giữ 60fps)
         if (!this.reduced && (cell.role === 'ornament' || cell.role === 'star')) {
           const speed = cell.role === 'star' ? 2.8 : 2.2;
           const pulse = 0.5 + 0.5 * Math.sin(time * speed + cell.x * 1.7 + cell.y * 2.1);
+          const gx = px + bw / 2;
+          const gy = py + bw / 2;
+          const gs = size - bw;
+          const gr = Math.max(2, TILE_RADIUS - bw / 2);
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
-          ctx.strokeStyle = hexToRgba(cell.tint, 0.16 + 0.34 * pulse);
-          ctx.lineWidth = bw + 2 + pulse * 4;
-          ctx.shadowColor = hexToRgba(cell.tint, 0.9);
-          ctx.shadowBlur = 10 + 12 * pulse;
-          this.roundRect(ctx, px + bw / 2, py + bw / 2, size - bw, size - bw, Math.max(2, TILE_RADIUS - bw / 2));
+          this.roundRect(ctx, gx, gy, gs, gs, gr);
+          ctx.strokeStyle = hexToRgba(cell.tint, 0.08 + 0.14 * pulse);
+          ctx.lineWidth = bw + 8 + pulse * 6;
+          ctx.stroke();
+          ctx.strokeStyle = hexToRgba(cell.tint, 0.18 + 0.34 * pulse);
+          ctx.lineWidth = bw + 2 + pulse * 2;
           ctx.stroke();
           ctx.restore();
         }
