@@ -2536,6 +2536,37 @@ body.frost-open {
   }
 }
 
+/* Giảm backdrop-filter trên màn hình nhỏ / cảm ứng để giữ khung hình mượt hơn */
+@media (max-width: 720px), (pointer: coarse) {
+  .frost-progress,
+  .text-btn,
+  .modal-counter,
+  .modal-close,
+  .modal-nav,
+  .viewer-tools {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .frost-progress {
+    background: rgba(16, 37, 32, 0.88);
+  }
+
+  .text-btn {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .modal-counter,
+  .modal-close,
+  .modal-nav {
+    background: rgba(9, 22, 18, 0.78);
+  }
+
+  .viewer-tools {
+    background: rgba(9, 22, 18, 0.86);
+  }
+}
+
 /* Tôn trọng người dùng giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
   html {

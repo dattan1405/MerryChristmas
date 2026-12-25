@@ -73,8 +73,33 @@ export class FrostReveal {
 
   private onResize = (): void => {
     if (this.complete) return;
+    const nw = Math.max(1, window.innerWidth);
+    const nh = Math.max(1, window.innerHeight);
+    if (nw === this.w && nh === this.h) return;
+
+    // Giữ lại lớp sương và vùng đã lau để không reset tiến độ khi xoay máy / đổi kích thước.
+    const prevW = this.opts.canvas.width;
+    const prevH = this.opts.canvas.height;
+    const snapshot = document.createElement('canvas');
+    snapshot.width = prevW;
+    snapshot.height = prevH;
+    const sctx = snapshot.getContext('2d');
+    const copied = Boolean(sctx && prevW > 0 && prevH > 0);
+    if (copied && sctx) {
+      sctx.drawImage(this.opts.canvas, 0, 0);
+    }
+
     this.resize();
-    this.drawFrost();
+
+    if (copied) {
+      const { ctx, w, h, dpr } = this;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(snapshot, 0, 0, w, h);
+    } else {
+      this.drawFrost();
+    }
     this.lastCheck = 0;
   };
 

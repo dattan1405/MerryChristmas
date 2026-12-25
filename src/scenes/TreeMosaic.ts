@@ -705,6 +705,33 @@ export class TreeMosaic {
     return c;
   }
 
+  /** Cache tia sáng ngôi sao 1 lần để tránh tạo 4 LinearGradient mới mỗi frame. */
+  private getStarRaySprite(): HTMLCanvasElement {
+    const key = 'star-ray';
+    const cached = this.atmoSprites.get(key);
+    if (cached) return cached;
+    const w = 64;
+    const h = 256;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d');
+    if (g) {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(255, 236, 190, 0)');
+      grad.addColorStop(0.5, 'rgba(255, 240, 200, 1)');
+      grad.addColorStop(1, 'rgba(255, 236, 190, 0)');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.moveTo(w / 2, 0);
+      g.quadraticCurveTo(w, h / 2, w / 2, h);
+      g.quadraticCurveTo(0, h / 2, w / 2, 0);
+      g.fill();
+    }
+    this.atmoSprites.set(key, c);
+    return c;
+  }
+
   /** Cache gradient lớn (quầng sáng, mặt tuyết) 1 lần để drawAtmosphere không tạo gradient mỗi frame. */
   private getRadialSprite(key: string, stops: [number, string][]): HTMLCanvasElement {
     const cached = this.atmoSprites.get(key);
@@ -777,19 +804,12 @@ export class TreeMosaic {
     ctx.save();
     ctx.translate(sx, sy);
     ctx.rotate(Math.sin(time * 0.32) * 0.06);
+    const raySprite = this.getStarRaySprite();
     const ray = (angle: number, length: number, width: number, alpha: number): void => {
       ctx.save();
       ctx.rotate(angle);
-      const grad = ctx.createLinearGradient(0, -length, 0, length);
-      grad.addColorStop(0, 'rgba(255, 236, 190, 0)');
-      grad.addColorStop(0.5, `rgba(255, 240, 200, ${alpha.toFixed(3)})`);
-      grad.addColorStop(1, 'rgba(255, 236, 190, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(0, -length);
-      ctx.quadraticCurveTo(width, 0, 0, length);
-      ctx.quadraticCurveTo(-width, 0, 0, -length);
-      ctx.fill();
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.drawImage(raySprite, -width, -length, width * 2, length * 2);
       ctx.restore();
     };
     ray(0, len, wid, 0.7 * pulse);
@@ -938,5 +958,21 @@ export class TreeMosaic {
       ctx.arc(f.x * cssW, f.y * cssH, f.r, 0, TAU);
       ctx.fill();
     }
+  }
+
+  destroy(): void {
+    this.setActive(false);
+    window.clearTimeout(this.tipTimer);
+    this.resizeObserver.disconnect();
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    this.canvas.removeEventListener('pointermove', this.onPointerMove);
+    this.canvas.removeEventListener('pointermove', this.onHoverMove);
+    this.canvas.removeEventListener('pointerup', this.onPointerUp);
+    this.canvas.removeEventListener('pointercancel', this.onPointerUp);
+    this.canvas.removeEventListener('pointerleave', this.onPointerLeave);
+    this.canvas.removeEventListener('wheel', this.onWheel);
+    this.sprites.clear();
+    this.tileSprites.clear();
+    this.atmoSprites.clear();
   }
 }

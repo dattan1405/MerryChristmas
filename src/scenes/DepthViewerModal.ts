@@ -47,7 +47,8 @@ const FRAG_IMAGE = /* glsl */ `
   void main() {
     // uZoom > 1 để chừa biên cho parallax, ảnh không bị cắt mất nội dung
     vec2 uv = (vUv - 0.5) * uZoom + 0.5;
-    float depth = texture2D(uDepthMap, vUv).r; // 1 = gần, 0 = xa
+    vec2 baseUv = clamp(uv, 0.002, 0.998);
+    float depth = texture2D(uDepthMap, baseUv).r; // 1 = gần, 0 = xa
     vec2 parallax = uMouse * uStrength * (depth - 0.42);
     vec2 suv = clamp(uv + parallax, 0.002, 0.998);
     vec3 col = texture2D(uTexture, suv).rgb;
@@ -61,11 +62,13 @@ const VERT_SNOW = /* glsl */ `
   attribute float aSize;
   uniform sampler2D uDepthMap;
   uniform vec2 uMeshScale;
+  uniform float uZoom;
   uniform float uPixelRatio;
   varying float vDepth;
   varying float vAlpha;
   void main() {
-    vec2 imageUv = (position.xy / max(uMeshScale, vec2(0.0001))) * 0.5 + 0.5;
+    vec2 baseUv = (position.xy / max(uMeshScale, vec2(0.0001))) * 0.5 + 0.5;
+    vec2 imageUv = (baseUv - 0.5) * uZoom + 0.5;
     float sceneD = 0.0;
     if (imageUv.x >= 0.0 && imageUv.x <= 1.0 && imageUv.y >= 0.0 && imageUv.y <= 1.0) {
       sceneD = texture2D(uDepthMap, imageUv).r;
@@ -569,6 +572,7 @@ export class DepthViewerModal {
         alpha: false,
         powerPreference: 'high-performance',
       });
+      this.glCanvas.addEventListener('webglcontextlost', this.onContextLost, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.setClearColor(0x0b1411, 1);
       this.renderer = renderer;
@@ -648,6 +652,7 @@ export class DepthViewerModal {
       uniforms: {
         uDepthMap: { value: null },
         uMeshScale: { value: new THREE.Vector2(1, 1) },
+        uZoom: { value: 1.06 },
         uTime: { value: 0 },
         uPixelRatio: { value: renderer.getPixelRatio() },
       },
@@ -843,4 +848,42 @@ export class DepthViewerModal {
     }
     this.raf = requestAnimationFrame(this.tick);
   };
+
+  private onContextLost = (e: Event): void => {
+    e.preventDefault();
+    this.webglFailed = true;
+    this.hasTexture = false;
+    this.setFallback(true);
+  };
+
+  destroy(): void {
+    this.close();
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
+    this.glCanvas.removeEventListener('webglcontextlost', this.onContextLost, false);
+    document.removeEventListener('fullscreenchange', this.onFullscreenChange);
+    if (this.orientationListening) {
+      window.removeEventListener('deviceorientation', this.onDeviceOrientation);
+      this.orientationListening = false;
+    }
+    for (const entry of this.cache.values()) {
+      entry.full.dispose();
+      entry.depth.dispose();
+    }
+    this.cache.clear();
+    this.pending.clear();
+    this.mesh?.geometry.dispose();
+    this.material?.dispose();
+    this.pointsGeom?.dispose();
+    this.snowMat?.dispose();
+    this.renderer?.dispose();
+    this.renderer = null;
+    this.scene = null;
+    this.camera = null;
+    this.mesh = null;
+    this.material = null;
+    this.points = null;
+    this.pointsGeom = null;
+    this.snowMat = null;
+  }
 }

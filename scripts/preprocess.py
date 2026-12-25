@@ -3,7 +3,7 @@
 Preprocess ảnh cho web quà tặng Giáng Sinh.
 
 - Đọc ảnh gốc trong raw_photos/ (không bao giờ sửa/xóa ảnh gốc).
-- Xuất public/assets/full (max 1080px, webp q85), thumbs (128x128 webp q80),
+- Xuất public/assets/full (max 1080px, webp q85), thumbs (192x192 webp q80),
   depth (depth map grayscale lossless, 0 = xa, 255 = gần).
 - Sinh mosaic cây thông Noel (CIELAB matching) + public/assets/manifest.json.
 - Incremental: ảnh chưa đổi thì bỏ qua; giữ nguyên caption/recipientName/greeting
@@ -356,28 +356,6 @@ def ensure_placeholder_photos(count: int = 8) -> list[Path]:
 # ----------------------------------------------------------------------------
 # Mosaic cây thông Noel
 # ----------------------------------------------------------------------------
-
-
-def point_in_polygon(px: float, py: float, poly: list[tuple[float, float]]) -> bool:
-    inside = False
-    n = len(poly)
-    j = n - 1
-    for i in range(n):
-        xi, yi = poly[i]
-        xj, yj = poly[j]
-        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / (yj - yi + 1e-12) + xi):
-            inside = not inside
-        j = i
-    return inside
-
-
-def star_polygon(cx: float, cy: float, outer: float, inner: float, points: int = 5) -> list[tuple[float, float]]:
-    poly = []
-    for i in range(points * 2):
-        ang = -math.pi / 2 + i * math.pi / points
-        r = outer if i % 2 == 0 else inner
-        poly.append((cx + math.cos(ang) * r, cy + math.sin(ang) * r))
-    return poly
 
 
 STAR_COLORS = ["#FFD700", "#FFE066", "#FFC83D"]

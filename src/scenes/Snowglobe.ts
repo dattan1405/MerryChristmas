@@ -684,4 +684,20 @@ export class Snowglobe {
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
+
+  destroy(): void {
+    this.setActive(false);
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    this.canvas.removeEventListener('pointerup', this.onPointerUp);
+    this.canvas.removeEventListener('pointercancel', this.onPointerCancel);
+    if (this.motionEnabled) {
+      window.removeEventListener('devicemotion', this.onDeviceMotion);
+      this.motionEnabled = false;
+    }
+    this.photoBodies.forEach((pb) => {
+      pb.sprite = undefined;
+    });
+    Composite.clear(this.engine.world, false);
+    Engine.clear(this.engine);
+  }
 }

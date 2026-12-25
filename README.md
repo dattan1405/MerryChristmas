@@ -6,7 +6,7 @@ Trang web tĩnh 1 trang, phong cách **thiệp giấy ngà / xưởng thiệp m�
 2. **II. Snowglobe** — Quả cầu tuyết vật lý Matter.js: kéo/ném ảnh, lắc quả cầu, chọn mức tuyết, ảnh ngẫu nhiên, bấm ảnh để xem chi tiết.
 3. **III. Thiệp chúc** — Thiệp giấy cuối cùng: 3 ảnh polaroid, lời chúc, chữ ký, thống kê hành trình, nút xem lại từ đầu.
 4. **Modal 2.5D** — Three.js + depth map: parallax, tuyết rơi trước/sau chủ thể, trình chiếu, toàn màn hình, vuốt, phím tắt.
-5. **Cây thông Photomosaic** — Cây thông ghép từ toàn bộ ảnh (269 ô), zoom/pan/pinch, tooltip caption, huy hiệu ✓, "Khám phá ảnh chưa xem".
+5. **Cây thông Photomosaic** — Cây thông ghép từ toàn bộ ảnh (249 ô), zoom/pan/pinch, tooltip caption, huy hiệu ✓, "Khám phá ảnh chưa xem".
 
 Chi tiết đặc tả: xem [`christmas-gift-spec.md`](./christmas-gift-spec.md).
 
@@ -67,7 +67,7 @@ py -3.12 -m venv .venv
 
 Script sẽ:
 - Sinh `public/assets/full/` (max 1080px, webp q85), `thumbs/` (192×192, webp q80), `depth/` (grayscale lossless, `0 = xa, 255 = gần`).
-- Sinh `mosaic` cây thông (25×32 ô, ô 128px, 269 ô) bằng CIELAB matching, phân bổ đều để mọi ảnh đều góp mặt.
+- Sinh `mosaic` cây thông (25×32 ô, ô 128px, 249 ô) bằng CIELAB matching, phân bổ đều để mọi ảnh đều góp mặt.
 - Ghi `public/assets/manifest.json` (version 2, kèm `story` và `audio`).
 - **Tự dọn ảnh đã xoá:** ảnh nào không còn trong `raw_photos/` sẽ bị gỡ khỏi `manifest.json` và xoá file `full/thumbs/depth` tương ứng; caption cũ được lưu lại trong state để khôi phục nếu bạn thêm ảnh đó trở lại.
 - Nếu `raw_photos/` trống: tự tạo ảnh mẫu trong `scripts/placeholder_photos/` để test.
